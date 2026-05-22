@@ -1,0 +1,13 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1779454117
+export_presets.cfg::TextFile::-1::1779211256::0::1::::<><><>0<>0<><>::
+MainScene.tscn::PackedScene::7268534574489526568::1779226116::0::1::::<><><>0<>0<><>::uid://ct8ui1ess7dmf::::res://scripts/MainManager.gd<>uid://dsw4okrn4hluc::::res://scripts/AgentCharacter.gd<>uid://d0m4rgrogot5w::::res://assets/Megan2.png<>res://assets/Tokugawa2.png<>res://assets/Jason2.png<>res://assets/DaVinci2.png
+::res://assets/::1779224602
+DaVinci2.png::CompressedTexture2D::5638996255811061651::1779224593::1779224602::1::::<><><>0<>0<>2bda696275d54536692cb1105ccab52d<>res://.godot/imported/DaVinci2.png-d1d929f85b4e749dfbd76182ea8e767b.ctex::
+Jason2.png::CompressedTexture2D::369977852296413434::1779221154::1779221281::1::::<><><>0<>0<>8689488a2e000feb09899324c7cb8b34<>res://.godot/imported/Jason2.png-e6371a86caf2be1cd994326844cb66b8.ctex::
+Megan1.png::CompressedTexture2D::6350063614633071190::1779214383::1779214906::1::::<><><>0<>0<>6c0bd69a4297009a7a360993c07ac67d<>res://.godot/imported/Megan1.png-82a3620247237eeb404886d0bccdfdef.ctex::
+Megan2.png::CompressedTexture2D::8940547168411903918::1779214867::1779214906::1::::<><><>0<>0<>2f70bd4e7eefc9f39eb55ef2e28d232f<>res://.godot/imported/Megan2.png-f410de56bea137ccad50ad52ecfcc1a6.ctex::
+Tokugawa2.png::CompressedTexture2D::1444606271101694528::1779224049::1779224269::1::::<><><>0<>0<>7877753c1b8564610e771241e70f9eb0<>res://.godot/imported/Tokugawa2.png-bd43f3c9b53a60b6a8045be73f4de9fb.ctex::
+::res://scripts/::1779206871
+AgentCharacter.gd::GDScript::8469863893182976446::1779207998::0::1::::<>CharacterBody2D<><>0<>0<><>::
+MainManager.gd::GDScript::6175783861228833161::1779226148::0::1::::<>Node2D<><>0<>0<><>::

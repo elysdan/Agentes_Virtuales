@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env
+venv/
+venv3/
+ENV/
+.env.*
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Virtual environment folders
+.venv/
+
+# IDE and editor files
+.vscode/
+*.swp
+*.swo
+*.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Godot
+.import/
+export_presets.cfg
+*.import
+*.tmp
+*.log

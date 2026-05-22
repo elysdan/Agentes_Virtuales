@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dbs6x5c5h00j1"]
+
+[ext_resource type="Script" uid="uid://ct8ui1ess7dmf" path="res://scripts/MainManager.gd" id="1_manager"]
+[ext_resource type="Script" uid="uid://dsw4okrn4hluc" path="res://scripts/AgentCharacter.gd" id="2_agent"]
+[ext_resource type="Texture2D" uid="uid://d0m4rgrogot5w" path="res://assets/Megan2.png" id="3_rpqi1"]
+[ext_resource type="Texture2D" path="res://assets/Tokugawa2.png" id="4_toku"]
+[ext_resource type="Texture2D" path="res://assets/Jason2.png" id="5_jason"]
+[ext_resource type="Texture2D" path="res://assets/DaVinci2.png" id="6_davi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sq"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_megan"]
+size = Vector2(100, 180)
+
+[node name="MainScene" type="Node2D" unique_id=1915788163]
+script = ExtResource("1_manager")
+
+[node name="OficinaBackground" type="ColorRect" parent="." unique_id=1550390385]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.121569, 0.121569, 0.121569, 1)
+
+[node name="EquipovVirtual" type="Node" parent="." unique_id=161474571]
+
+[node name="ArquitectoAgent" type="CharacterBody2D" parent="EquipovVirtual" unique_id=1827253509]
+position = Vector2(200, 200)
+script = ExtResource("2_agent")
+agent_name = "SeniorArchitect"
+agent_role = "Diseñador de Sistemas"
+
+[node name="ColorRect" type="TextureRect" parent="EquipovVirtual/ArquitectoAgent" unique_id=1458450059]
+offset_left = -50.0
+offset_top = -90.0
+offset_right = 50.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("4_toku")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EquipovVirtual/ArquitectoAgent" unique_id=1178954882]
+shape = SubResource("RectangleShape2D_megan")
+
+[node name="BackendAgent" type="CharacterBody2D" parent="EquipovVirtual" unique_id=458461237]
+position = Vector2(400, 200)
+script = ExtResource("2_agent")
+agent_role = "Especialista en Lógica y BD"
+
+[node name="ColorRect" type="TextureRect" parent="EquipovVirtual/BackendAgent" unique_id=272566162]
+offset_left = -50.0
+offset_top = -90.0
+offset_right = 50.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("5_jason")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EquipovVirtual/BackendAgent" unique_id=987428231]
+shape = SubResource("RectangleShape2D_megan")
+
+[node name="FrontendAgent" type="CharacterBody2D" parent="EquipovVirtual" unique_id=1939659199]
+position = Vector2(600, 200)
+script = ExtResource("2_agent")
+agent_name = "FrontendDev"
+agent_role = "Experto en UI/UX y Godot"
+
+[node name="ColorRect" type="TextureRect" parent="EquipovVirtual/FrontendAgent" unique_id=1816315671]
+offset_left = -50.0
+offset_top = -90.0
+offset_right = 50.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("6_davi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EquipovVirtual/FrontendAgent" unique_id=356070955]
+shape = SubResource("RectangleShape2D_megan")
+
+[node name="QAAgent" type="CharacterBody2D" parent="EquipovVirtual" unique_id=1094048177]
+position = Vector2(800, 200)
+script = ExtResource("2_agent")
+agent_name = "QAEngineer"
+agent_role = "Buscador de Bugs"
+
+[node name="ColorRect" type="TextureRect" parent="EquipovVirtual/QAAgent" unique_id=1860361543]
+offset_left = -50.0
+offset_top = -90.0
+offset_right = 50.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("3_rpqi1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EquipovVirtual/QAAgent" unique_id=2112986124]
+shape = SubResource("RectangleShape2D_megan")
+
+[node name="Label" type="Label" parent="." unique_id=482201707]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 60.0
+text = "Haz clic en uno de los cuadrados (agentes) para abrir su consola."
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2109566675]
+
+[node name="ChatWindow" type="Control" parent="CanvasLayer" unique_id=859676242]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 600.0
+offset_top = 300.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/ChatWindow" unique_id=1094360614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.2, 0.2, 0.9)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ChatWindow" unique_id=306819076]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ChatWindow/VBoxContainer" unique_id=975607789]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Conectando al servidor..."
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/ChatWindow/VBoxContainer" unique_id=961476686]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+placeholder_text = "Escribe tu requerimiento aqui..."
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ChatWindow/VBoxContainer" unique_id=581902841]
+layout_mode = 2
+
+[node name="ModoOption" type="OptionButton" parent="CanvasLayer/ChatWindow/VBoxContainer/HBoxContainer" unique_id=91028371]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/ChatWindow/VBoxContainer/HBoxContainer" unique_id=1912012702]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Enviar Requerimiento"

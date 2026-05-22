@@ -1,0 +1,30 @@
+import { app, prisma, redisClient } from './app';
+
+const PORT = process.env.PORT || 4000;
+
+const server = app.listen(PORT, () => {
+  console.log(`[SYS] Core de Autenticación de Alto Rendimiento activo en puerto ${PORT}`);
+});
+
+const gracefulShutdown = async (signal: string) => {
+  console.log(`[SYS] Señal de terminación ${signal} recibida. Deteniendo servicios...`);
+  
+  server.close(async () => {
+    console.log('[SYS] Servidor Express cerrado.');
+    try {
+      await prisma.$disconnect();
+      console.log('[SYS] Pool de base de datos Postgres terminada.');
+      
+      await redisClient.quit();
+      console.log('[SYS] Conexión activa con Redis cerrada de forma limpia.');
+      
+      process.exit(0);
+    } catch (err) {
+      console.error('[SYS] Error durante el vaciado de sockets:', err);
+      process.exit(1);
+    }
+  });
+};
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
